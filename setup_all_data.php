@@ -9,7 +9,7 @@ echo "🚀 Setting up all data...\n";
 try {
     $pdo->beginTransaction();
 
-    // 1. Create teacher_element_assignments if missing
+    
     echo "1. Checking/Creating teacher_element_assignments table...\n";
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS teacher_element_assignments (
@@ -24,7 +24,7 @@ try {
     ");
     echo "✅ Table ready\n";
 
-    // 2. Create sample filiere if needed
+    
     echo "2. Checking/Creating sample filiere...\n";
     $checkFiliere = $pdo->query("SELECT id FROM filieres WHERE alias = 'GI' LIMIT 1")->fetch();
     if (!$checkFiliere) {
@@ -33,7 +33,7 @@ try {
     $filiereId = $pdo->query("SELECT id FROM filieres WHERE alias = 'GI' LIMIT 1")->fetchColumn();
     echo "✅ Filiere ID: $filiereId\n";
 
-    // 3. Create levels for the filiere
+    
     echo "3. Checking/Creating levels...\n";
     for ($i = 1; $i <= 3; $i++) {
         $title = $i . "ère Année";
@@ -48,7 +48,7 @@ try {
     $level1Id = $level1Id->fetchColumn();
     echo "✅ Level 1 ID: $level1Id\n";
 
-    // 4. Create modules and elements
+    
     echo "4. Checking/Creating modules & elements...\n";
     $checkModule = $pdo->prepare("SELECT id FROM modules WHERE level_id = ? AND code = 'INFO1' LIMIT 1");
     $checkModule->execute([$level1Id]);
@@ -76,7 +76,7 @@ try {
     }
     echo "✅ Elements ready, IDs: " . implode(', ', $elementIds) . "\n";
 
-    // 5. Create sample students if needed
+    
     echo "5. Checking/Creating students...\n";
     $students = [
         ['El Amrani', 'Karim', 'KA123456', 'karim@ensah.ma', $level1Id],
@@ -94,7 +94,7 @@ try {
     }
     echo "✅ Students ready\n";
 
-    // 6. Assign ALL elements to ALL teachers
+    
     echo "6. Assigning elements to all teachers...\n";
     $allTeachers = $pdo->query("SELECT id FROM teachers")->fetchAll(PDO::FETCH_COLUMN);
     foreach ($allTeachers as $tId) {

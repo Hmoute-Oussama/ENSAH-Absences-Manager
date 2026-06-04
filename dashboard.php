@@ -9,7 +9,6 @@ $userRole = $_SESSION['user_role'];
 $userId = $_SESSION['user_id'];
 $refId = $_SESSION['ref_id'];
 
-// Load config from DB
 $stmtConfig = $pdo->query("SELECT * FROM config");
 $config = [];
 foreach ($stmtConfig as $row) {
@@ -31,7 +30,7 @@ if ($userRole === 'admin') {
                                     WHERE a.state = 'non justifiée' AND a.academic_year = '$academicYear'
                                     GROUP BY s.id HAVING count >= $warningThreshold")->fetchAll();
 } elseif ($userRole === 'teacher') {
-    // Get teacher's info
+    
     $stmtTeacher = $pdo->prepare("SELECT * FROM teachers WHERE id = ?");
     $stmtTeacher->execute([$refId]);
     $teacherInfo = $stmtTeacher->fetch() ?: [
@@ -40,13 +39,13 @@ if ($userRole === 'admin') {
         'email' => ''
     ];
 
-    // Initialize variables to avoid errors
+    
     $assignedLevels = [];
     $assignedElements = [];
     $recentAbsences = [];
     
     try {
-        // Get teacher's assigned levels
+        
         $stmtAssignments = $pdo->prepare("SELECT DISTINCT l.id as level_id, l.title as level_title, f.id as filiere_id, f.title as filiere_title, f.alias as filiere_alias
                                            FROM teacher_element_assignments a
                                            JOIN elements e ON a.element_id = e.id
@@ -58,7 +57,7 @@ if ($userRole === 'admin') {
         $stmtAssignments->execute([$refId]);
         $assignedLevels = $stmtAssignments->fetchAll();
 
-        // Get all assigned elements
+        
         $stmtElements = $pdo->prepare("SELECT a.id as assignment_id, e.id as element_id, e.code as element_code, e.title as element_title, m.id as module_id, m.code as module_code, m.title as module_title, l.id as level_id, l.title as level_title, f.id as filiere_id, f.title as filiere_title, f.alias as filiere_alias
                                         FROM teacher_element_assignments a
                                         JOIN elements e ON a.element_id = e.id
@@ -70,10 +69,10 @@ if ($userRole === 'admin') {
         $stmtElements->execute([$refId]);
         $assignedElements = $stmtElements->fetchAll();
     } catch (Exception $e) {
-        // If table doesn't exist, just leave empty
+        
     }
 
-    // Calculate stats for teacher
+    
     $stats['my_absences'] = 0;
     $stats['justified'] = 0;
     $stats['unjustified'] = 0;
@@ -92,7 +91,7 @@ if ($userRole === 'admin') {
         $stmtUnjust->execute([$refId, $academicYear]);
         $stats['unjustified'] = $stmtUnjust->fetchColumn();
     } catch (Exception $e) {
-        // Leave as 0 if table/columns missing
+        
     }
     
     try {
@@ -100,10 +99,10 @@ if ($userRole === 'admin') {
         $stmtPerm->execute([$refId]);
         $stats['permission_requests'] = $stmtPerm->fetchColumn();
     } catch (Exception $e) {
-        // Leave as 0
+        
     }
 
-    // Get recent absences
+    
     try {
         $stmtRecent = $pdo->prepare("SELECT a.*, s.nom_fr, s.prenom_fr, e.title as element_title, l.title as level_title
                                       FROM absences a

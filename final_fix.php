@@ -10,7 +10,7 @@ echo "🚀 Starting Final Fix...\n";
 try {
     $pdo->beginTransaction();
 
-    // 1. Create the assignments table (if needed)
+    
     echo "1. Creating/Checking teacher_element_assignments table...\n";
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS teacher_element_assignments (
@@ -24,7 +24,7 @@ try {
     ");
     echo "✅ Table ready!\n";
 
-    // 2. Make sure we have some filieres, levels, modules, elements
+    
     echo "2. Adding sample educational structure...\n";
     $filiereGI = $pdo->prepare("INSERT OR IGNORE INTO filieres (alias, title) VALUES (?, ?)");
     $filiereGI->execute(['GI', 'Génie Informatique']);
@@ -49,7 +49,7 @@ try {
     }
     echo "✅ Sample structure added!\n";
 
-    // 3. Get all teachers and elements, assign them all!
+    
     echo "3. Assigning all elements to all teachers...\n";
     $allTeachers = $pdo->query("SELECT * FROM teachers")->fetchAll(PDO::FETCH_ASSOC);
     $allElements = $pdo->query("SELECT * FROM elements")->fetchAll(PDO::FETCH_ASSOC);

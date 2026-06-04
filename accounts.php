@@ -8,12 +8,11 @@ require_role(['admin']);
 $success = '';
 $error = '';
 
-// Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
         $error = "Jeton de sécurité invalide. Veuillez rafraîchir la page et réessayer.";
     } else {
-        // Toggle user status
+        
         if (isset($_POST['action']) && $_POST['action'] === 'toggle_status') {
             $user_id = $_POST['user_id'] ?? null;
             if ($user_id) {
@@ -28,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         }
-        // Create new user
+        
         elseif (isset($_POST['action']) && $_POST['action'] === 'create_user') {
             $login = trim($_POST['login'] ?? '');
             $password = $_POST['password'] ?? '';
@@ -40,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (empty($login) || empty($password) || empty($role)) {
                 $error = "Veuillez remplir tous les champs obligatoires (login, mot de passe, rôle) !";
             } else {
-                // Check if login already exists
+                
                 $stmtCheck = $pdo->prepare("SELECT id FROM users WHERE login = ?");
                 $stmtCheck->execute([$login]);
                 if ($stmtCheck->fetch()) {
@@ -56,7 +55,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Récupérer les utilisateurs par rôle
 $usersByRole = [
     'admin' => [],
     'teacher' => [],
@@ -73,7 +71,6 @@ $students = $pdo->query("SELECT id, nom_fr, prenom_fr FROM students WHERE is_del
 
 include __DIR__ . '/includes/header.php';
 
-// Couleurs par rôle
 $roleColors = [
     'admin' => ['badge' => 'bg-danger', 'bg' => 'bg-danger bg-opacity-10', 'border' => 'border-danger', 'icon' => 'fa-user-shield'],
     'teacher' => ['badge' => 'bg-success', 'bg' => 'bg-success bg-opacity-10', 'border' => 'border-success', 'icon' => 'fa-chalkboard-teacher'],

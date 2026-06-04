@@ -12,16 +12,15 @@ $filieres = $pdo->query("SELECT f.*, t.nom_fr as coord_nom, t.prenom_fr as coord
 
 include __DIR__ . '/includes/header.php';
 
-// Couleurs pour chaque filière
 $filiereColors = [
-    1 => ['primary' => '#6366f1', 'light' => '#e0e7ff'], // CP
-    2 => ['primary' => '#3b82f6', 'light' => '#dbeafe'], // GI
-    3 => ['primary' => '#10b981', 'light' => '#d1fae5'], // GC
-    4 => ['primary' => '#f59e0b', 'light' => '#fef3c7'], // GEER
-    5 => ['primary' => '#06b6d4', 'light' => '#cffafe'], // GEE
-    6 => ['primary' => '#8b5cf6', 'light' => '#ede9fe'], // GM
-    7 => ['primary' => '#ec4899', 'light' => '#fce7f3'], // ID
-    8 => ['primary' => '#14b8a6', 'light' => '#ccfbf1'], // TDIA
+    1 => ['primary' => '#6366f1', 'light' => '#e0e7ff'], 
+    2 => ['primary' => '#3b82f6', 'light' => '#dbeafe'], 
+    3 => ['primary' => '#10b981', 'light' => '#d1fae5'], 
+    4 => ['primary' => '#f59e0b', 'light' => '#fef3c7'], 
+    5 => ['primary' => '#06b6d4', 'light' => '#cffafe'], 
+    6 => ['primary' => '#8b5cf6', 'light' => '#ede9fe'], 
+    7 => ['primary' => '#ec4899', 'light' => '#fce7f3'], 
+    8 => ['primary' => '#14b8a6', 'light' => '#ccfbf1'], 
 ];
 ?>
 <div class="container-fluid">

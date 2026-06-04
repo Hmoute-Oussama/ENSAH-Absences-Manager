@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = trim($_POST['message'] ?? '');
         
         if ($absence_id && !empty($message)) {
-            // Verify absence belongs to student
+            
             $stmt = $pdo->prepare("SELECT id FROM absences WHERE id = ? AND student_id = ? AND state = 'non justifiée'");
             $stmt->execute([$absence_id, $refId]);
             if ($stmt->fetch()) {
@@ -47,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Fetch data for view
 if ($userRole === 'student') {
     $stmtMyReclamations = $pdo->prepare("
         SELECT r.*, a.date_time, e.title as element_title
@@ -60,7 +59,7 @@ if ($userRole === 'student') {
     $stmtMyReclamations->execute([$refId]);
     $reclamations = $stmtMyReclamations->fetchAll();
     
-    // For the form dropdown
+    
     $stmtAbs = $pdo->prepare("
         SELECT a.id, a.date_time, e.title as element_title 
         FROM absences a 
@@ -71,7 +70,7 @@ if ($userRole === 'student') {
     $stmtAbs->execute([$refId, $refId]);
     $absences = $stmtAbs->fetchAll();
 } else {
-    // Admin/Teacher view pending
+    
     $reclamations = $pdo->query("
         SELECT r.*, a.date_time, e.title as element_title, s.nom_fr, s.prenom_fr
         FROM reclamations r

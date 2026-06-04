@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!empty($user['locked_until']) && strtotime($user['locked_until']) > time()) {
                 $error = "Compte temporairement verrouillé. Veuillez réessayer plus tard.";
             } elseif (password_verify($password, $user['password_hash'])) {
-                // Successful login
+                
                 $stmtReset = $pdo->prepare("UPDATE users SET failed_attempts = 0, locked_until = NULL WHERE id = ?");
                 $stmtReset->execute([$user['id']]);
                 

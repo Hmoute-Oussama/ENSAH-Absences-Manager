@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/db.php';
 
 try {
-    // Create teacher_element_assignments table if not exists
+    
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS teacher_element_assignments (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -15,13 +15,13 @@ try {
     ");
     echo "✅ teacher_element_assignments table created<br>";
     
-    // Get teacher Nadir Anouar's id
+    
     $stmt = $pdo->query("SELECT id, nom_fr, prenom_fr FROM teachers WHERE nom_fr = 'Anouar' LIMIT 1");
     $teacher = $stmt->fetch();
     if ($teacher) {
         echo "✅ Found teacher: " . htmlspecialchars($teacher['prenom_fr']) . " " . htmlspecialchars($teacher['nom_fr']) . "<br>";
         
-        // Get all available elements
+        
         $elementStmt = $pdo->query("SELECT e.id, e.code, e.title, m.title AS module_title, l.title AS level_title, f.title AS filiere_title
                                       FROM elements e
                                       JOIN modules m ON e.module_id = m.id
@@ -31,7 +31,7 @@ try {
         echo "📚 Found " . count($elements) . " elements<br>";
         
         if (count($elements) > 0) {
-            // Assign first 2 elements to our teacher
+            
             $assignStmt = $pdo->prepare("INSERT OR IGNORE INTO teacher_element_assignments (teacher_id, element_id) VALUES (?, ?)");
             $assigned = [];
             

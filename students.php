@@ -8,7 +8,7 @@ require_role(['admin']);
 $success = '';
 $error = '';
 
-// Handle soft delete
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'delete') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
         $error = "Jeton de sécurité invalide. Veuillez rafraîchir la page et réessayer.";
@@ -22,10 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
-// Get all active levels first
+
 $levels = $pdo->query("SELECT l.*, f.title as filiere_title, f.alias as filiere_alias FROM levels l JOIN filieres f ON l.filiere_id = f.id ORDER BY l.title ASC")->fetchAll();
 
-// Get selected level
+
 $selectedLevelId = $_GET['level_id'] ?? ($levels[0]['id'] ?? null);
 $selectedLevel = null;
 $students = [];

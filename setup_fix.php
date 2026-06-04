@@ -9,7 +9,7 @@ echo "<h1>Fixing Roll Call Data...</h1>";
 try {
     $pdo->beginTransaction();
     
-    // Step 1: Make sure we have filieres
+    
     $filiereData = [
         ['GI', 'Génie Informatique'],
         ['GC', 'Génie Civil'],
@@ -26,7 +26,7 @@ try {
     }
     echo "<p>✅ Filieres ready!</p>";
     
-    // Step 2: Make sure we have levels
+    
     $filiereIds = [];
     $stmt = $pdo->query("SELECT id, alias FROM filieres");
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -41,26 +41,26 @@ try {
     }
     echo "<p>✅ Levels ready!</p>";
     
-    // Step 3: Make sure we have teacher Nadir Anouar
+    
     $stmt = $pdo->prepare("INSERT OR IGNORE INTO teachers (nom_fr, prenom_fr, email, cin) VALUES ('Anouar', 'Nadir', 'nadir.anouar@ensah.ma', 'AN123456')");
     $stmt->execute();
     $teacherId = $pdo->lastInsertId();
     if (!$teacherId) {
-        // If already existed, get ID
+        
         $stmt = $pdo->query("SELECT id FROM teachers WHERE nom_fr = 'Anouar' AND prenom_fr = 'Nadir' LIMIT 1");
         $t = $stmt->fetch(PDO::FETCH_ASSOC);
         $teacherId = $t['id'];
     }
     echo "<p>✅ Teacher Nadir Anouar ready! (ID: $teacherId)</p>";
     
-    // Step 4: Make sample modules and elements
+    
     $levelIds = [];
     $stmt = $pdo->query("SELECT l.id, l.title, f.alias FROM levels l JOIN filieres f ON l.filiere_id = f.id WHERE f.alias = 'GI' LIMIT 1");
     $l = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($l) {
         $giLevel1Id = $l['id'];
         
-        // Create a module
+        
         $stmt = $pdo->prepare("INSERT OR IGNORE INTO modules (level_id, code, title) VALUES (?, 'INFO1', 'Informatique 1')");
         $stmt->execute([$giLevel1Id]);
         $moduleId = $pdo->lastInsertId();
@@ -71,7 +71,7 @@ try {
             $moduleId = $m['id'];
         }
         
-        // Create elements
+        
         $elements = [
             ['INFO1-C', 'Cours Informatique 1'],
             ['INFO1-TD', 'TD Informatique 1'],
@@ -94,21 +94,21 @@ try {
         
         echo "<p>✅ Module and Elements ready!</p>";
         
-        // Step 5: Assign teacher to these elements
+        
         foreach ($elementIds as $eid) {
             $stmt = $pdo->prepare("INSERT OR IGNORE INTO teacher_element_assignments (teacher_id, element_id, created_at) VALUES (?, ?, CURRENT_TIMESTAMP)");
             $stmt->execute([$teacherId, $eid]);
         }
         echo "<p>✅ Teacher assigned to elements!</p>";
         
-        // Step 6: Make a user for this teacher
+        
         $passwordHash = password_hash('Teacher@123', PASSWORD_DEFAULT);
         $stmt = $pdo->prepare("INSERT OR IGNORE INTO users (login, password_hash, role, ref_id, full_name) 
                                VALUES ('nadiranouar', ?, 'teacher', ?, 'Nadir Anouar')");
         $stmt->execute([$passwordHash, $teacherId]);
         echo "<p>✅ User nadiranouar ready!</p>";
         
-        // Step 7: Make sample students
+        
         $students = [
             ['El Amrani', 'Karim', 'KA123456', 'karim.elamrani@ensah.ma'],
             ['Benali', 'Sara', 'SB123456', 'sara.benali@ensah.ma'],

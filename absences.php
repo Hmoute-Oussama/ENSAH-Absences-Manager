@@ -8,7 +8,6 @@ require_role();
 $userRole = $_SESSION['user_role'];
 $refId = $_SESSION['ref_id'];
 
-// Load config
 $stmtConfig = $pdo->query("SELECT * FROM config");
 $config = [];
 foreach ($stmtConfig as $row) {
@@ -22,7 +21,6 @@ $massarIdSearch = trim($_GET['massar_id'] ?? '');
 $studentAbsences = [];
 $studentInfo = null;
 
-// Handle state change (admin only)
 if ($userRole === 'admin' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'change_state') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
         $error = "Jeton de sécurité invalide. Veuillez rafraîchir la page et réessayer.";
@@ -38,7 +36,7 @@ if ($userRole === 'admin' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_PO
 }
 
 if ($userRole === 'student') {
-    // Student sees their own absences
+    
     $stmtAbs = $pdo->prepare("SELECT a.*, e.title as element_name, t.nom_fr as teacher_nom, t.prenom_fr as teacher_prenom 
                              FROM absences a 
                              JOIN elements e ON a.element_id = e.id 
@@ -48,7 +46,7 @@ if ($userRole === 'student') {
     $stmtAbs->execute([$refId, $academicYear]);
     $studentAbsences = $stmtAbs->fetchAll();
     
-    // Get student info
+    
     $stmtMe = $pdo->prepare("SELECT s.*, l.title as level_title, f.title as filiere_title 
                              FROM students s 
                              JOIN levels l ON s.current_level_id = l.id 
@@ -57,7 +55,7 @@ if ($userRole === 'student') {
     $stmtMe->execute([$refId]);
     $studentInfo = $stmtMe->fetch();
 } else {
-    // Admin/Teacher can search by Massar ID
+    
     if (!empty($massarIdSearch)) {
         $stmtS = $pdo->prepare("SELECT s.*, l.title as level_title FROM students s JOIN levels l ON s.current_level_id = l.id WHERE s.massar_id = ?");
         $stmtS->execute([$massarIdSearch]);

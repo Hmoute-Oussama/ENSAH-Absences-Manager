@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/db.php';
 echo "<h1>Assigning Elements to All Teachers</h1>";
 
 try {
-    // Step 1: Make sure teacher_element_assignments table exists
+    
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS teacher_element_assignments (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,14 +20,14 @@ try {
     ");
     echo "✅ Table exists<br>";
     
-    // Step 2: Get all teachers
+    
     $teachers = $pdo->query("SELECT * FROM teachers")->fetchAll(PDO::FETCH_ASSOC);
     echo "<p>Found " . count($teachers) . " teachers:</p>";
     echo "<pre>";
     print_r($teachers);
     echo "</pre>";
     
-    // Step 3: Get all elements
+    
     $elements = $pdo->query("
         SELECT e.*, m.title AS module_title, l.title AS level_title, f.title AS filiere_title
         FROM elements e
@@ -40,7 +40,7 @@ try {
     print_r($elements);
     echo "</pre>";
     
-    // Step 4: Assign ALL elements to ALL teachers!
+    
     foreach ($teachers as $t) {
         foreach ($elements as $e) {
             $stmt = $pdo->prepare("INSERT OR IGNORE INTO teacher_element_assignments (teacher_id, element_id, created_at) VALUES (?, ?, CURRENT_TIMESTAMP)");
@@ -49,7 +49,7 @@ try {
         echo "<p>✅ Assigned all elements to teacher {$t['prenom_fr']} {$t['nom_fr']}!</p>";
     }
     
-    // Step 5: Verify
+    
     $verify = $pdo->query("SELECT * FROM teacher_element_assignments")->fetchAll(PDO::FETCH_ASSOC);
     echo "<p>Total assignments now: " . count($verify) . "</p>";
     echo "<hr><b>All Done! Now go to <a href='rollcall.php'>rollcall.php</a>!</b>";

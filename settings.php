@@ -44,7 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Ensure default keys exist in DB
 foreach ($default_keys as $key => $val) {
     $stmt = $pdo->prepare("INSERT OR IGNORE INTO config (key, value) VALUES (?, ?)");
     $stmt->execute([$key, $val]);
